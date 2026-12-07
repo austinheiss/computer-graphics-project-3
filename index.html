@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Project 3 · Austin Heiss</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header>
+    <div>Project 3</div>
+    <div class="hint-line">Drag shapes into each other to melt them. Click on an existing object to modify its properties.</div>
+    <div class="who">Austin Heiss</div>
+  </header>
+  <main>
+    <aside>
+      <section id="shapes" class="grid"></section>
+      <section id="materials" class="grid"></section>
+      <section id="selection"></section>
+      <section id="scene" class="btns"></section>
+      <footer>
+        <div id="actions" hidden></div>
+        <p id="credits">Bricks texture: Univ. of Utah CS 4600 (Cem Yuksel). Moss, rock, glass, steel and the environment are generated in code. Built with help from Claude Code.</p>
+      </footer>
+    </aside>
+    <div id="stage">
+      <canvas id="canvas"></canvas>
+      <div id="loading">Preparing materials</div>
+      <div id="hud"></div>
+      <div id="error" hidden></div>
+      <nav id="modes">
+        <button data-mode="light">Light <small>L1–2</small></button>
+        <button data-mode="effects">Effects <small>L3</small></button>
+        <button data-mode="installation">Installation <small>L4</small></button>
+      </nav>
+      <div id="panel" hidden></div>
+    </div>
+  </main>
+  <script src="lib/gl-matrix-min.js"></script>
+  <script type="module">
+    import('./js/main.js').catch((e) => {
+      console.error(e);
+      Object.assign(document.getElementById('error'), { hidden: false, textContent: e.message });
+    });
+  </script>
+</body>
+</html>
