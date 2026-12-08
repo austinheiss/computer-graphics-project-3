@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project 3 Documentation · Austin Heiss</title>
+  <style>
+    :root { --paper: #f4f3ef; --ink: #1d1d1f; --mute: #6b6b70; --line: #dcdad4; --accent: #2f6fe4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    header.top { border-bottom: 1px solid var(--line); padding: 14px 24px; display: flex; justify-content: space-between; font-size: 14px; position: sticky; top: 0; background: var(--paper); z-index: 2; }
+    header.top a { color: var(--accent); text-decoration: none; margin-left: 18px; }
+    .wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+    nav.toc { position: sticky; top: 52px; align-self: start; padding: 32px 16px 32px 24px; font-size: 14px; }
+    nav.toc a { display: block; color: var(--mute); text-decoration: none; padding: 3px 0; }
+    nav.toc a:hover { color: var(--accent); }
+    nav.toc .sub { padding-left: 12px; font-size: 13px; }
+    main { padding: 32px 32px 96px; border-left: 1px solid var(--line); min-width: 0; }
+    h1 { font-size: 40px; line-height: 1.15; margin: 8px 0 6px; letter-spacing: -0.02em; }
+    h2 { font-size: 26px; margin: 64px 0 12px; padding-top: 12px; border-top: 1px solid var(--line); letter-spacing: -0.01em; }
+    h3 { font-size: 19px; margin: 36px 0 8px; }
+    p.lede { font-size: 19px; color: var(--mute); max-width: 760px; margin-top: 0; }
+    p, li { max-width: 780px; }
+    code { font: 13.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: #e9e7e1; padding: 1px 5px; border-radius: 4px; }
+    pre { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #1d1d1f; color: #eaeaea; padding: 14px 16px; border-radius: 8px; overflow-x: auto; max-width: 820px; }
+    figure { margin: 20px 0 28px; }
+    figure img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 8px; background: #111; }
+    figcaption { font-size: 14px; color: var(--mute); margin-top: 8px; max-width: 780px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .pair figure, .trio figure { margin: 0 0 12px; }
+    table { border-collapse: collapse; width: 100%; max-width: 860px; font-size: 15px; margin: 12px 0 24px; }
+    th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+    th { font-weight: 600; color: var(--mute); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+    td:first-child { white-space: nowrap; font-weight: 500; }
+    .tag { display: inline-block; font-size: 12px; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0 8px; margin-left: 6px; vertical-align: 2px; }
+    .note { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; color: #3a3a3e; max-width: 780px; }
+    .meta { color: var(--mute); font-size: 14px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 26px; }
+    .links a { color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 6px 14px; text-decoration: none; font-size: 15px; }
+    .links a.primary { background: var(--accent); color: #fff; }
+    .video { aspect-ratio: 16 / 9; width: 100%; border: 1px dashed var(--line); border-radius: 8px; display: grid; place-items: center; color: var(--mute); background: #ecebe6; font-size: 15px; }
+    .video video, .video iframe { width: 100%; height: 100%; border: 0; border-radius: 8px; }
+    @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } nav.toc { display: none; } main { border-left: 0; padding: 24px 18px 80px; } .pair, .trio { grid-template-columns: 1fr; } h1 { font-size: 32px; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div><strong>Project 3</strong> · Graphics-BLINK</div>
+    <div>Austin Heiss <a href="https://computer-graphics-project-3.vercel.app">Live app</a><a href="https://github.com/austinheiss/computer-graphics-project-3">Source on GitHub</a></div>
+  </header>
+
+  <div class="wrap">
+    <nav class="toc">
+      <a href="#demo">Demo video</a>
+      <a href="#overview">Overview</a>
+      <a href="#design">Design plans</a>
+      <a href="#features">Features and controls</a>
+      <a class="sub" href="#f-scene">Building a scene</a>
+      <a class="sub" href="#f-camera">Camera</a>
+      <a class="sub" href="#f-light">Light (Levels 1–2)</a>
+      <a class="sub" href="#f-effects">Effects (Level 3)</a>
+      <a class="sub" href="#f-installation">Installation (Level 4)</a>
+      <a class="sub" href="#f-controls">All controls</a>
+      <a href="#implementation">Implementation</a>
+      <a class="sub" href="#i-pipeline">Frame pipeline</a>
+      <a class="sub" href="#i-camera">Pinhole camera</a>
+      <a class="sub" href="#i-mesh">Vertices, edges, triangles</a>
+      <a class="sub" href="#i-lines">Line drawing</a>
+      <a class="sub" href="#i-raster">Triangle drawing</a>
+      <a class="sub" href="#i-transform">Transformations</a>
+      <a class="sub" href="#i-shading">Lighting and shading</a>
+      <a class="sub" href="#i-texture">Texture mapping</a>
+      <a class="sub" href="#i-glass">Glass and render targets</a>
+      <a class="sub" href="#i-installation">The installation</a>
+      <a class="sub" href="#i-files">Files</a>
+      <a href="#future">Future work</a>
+      <a href="#credits">Credits</a>
+    </nav>
+
+    <main>
+      <p class="meta">Computer Graphics · Project 3 · WebGL2, plain JavaScript, no libraries except gl-matrix</p>
+      <h1>Shapes that melt into each other</h1>
+      <p class="lede">A small sculpting stage where rounded shapes made of liquid glass, stainless steel, moss, rock and brick melt together wherever they touch, lit by four kinds of light, with two shader effects and an interactive installation of a tiny glass planet.</p>
+
+      <div class="links">
+        <a class="primary" href="https://computer-graphics-project-3.vercel.app">Open the live app</a>
+        <a href="https://github.com/austinheiss/computer-graphics-project-3">Source code on GitHub</a>
+        <a href="#demo">Watch the demo video</a>
+      </div>
+
+      <figure>
+        <img src="images/overview.jpg" alt="The app: a sidebar of shapes and materials on the left, and four melted shapes on a dark stage">
+        <figcaption>The default scene. The sidebar on the left adds shapes and picks materials. The stage shows a glass sphere melted into a steel rounded box, a moss torus and a rock gem. The tabs at the top right open the Level 1–2, Level 3 and Level 4 panels.</figcaption>
+      </figure>
+
+      <figure id="demo">
+        <!-- Demo video: replace the placeholder div below with, for example,
+             <video src="images/demo.mp4" controls playsinline poster="images/overview.jpg"></video>
+             or a YouTube embed: <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe> -->
+        <div class="video">Demo video coming soon</div>
+        <figcaption>Demo video: building a scene, the lights, both effects and the Earth installation.</figcaption>
+      </figure>
+
+      <h2 id="overview">Overview</h2>
+      <p>The starter code was a textured model viewer that loaded an OBJ file and drew it without lighting. I kept its structure (an orbit camera, shader loading, buffer and texture helpers, gl-matrix), but replaced the fixed OBJ model with geometry that is generated live. Every shape is a mathematical description of its surface, and shapes that come close to each other blend into one smooth surface. After each change the program turns that surface into a triangle mesh, and the GPU then lights and textures it like any other model.</p>
+      <p>The project is organized around the four levels:</p>
+      <ul>
+        <li><strong>Levels 1–2, Light and materials:</strong> Blinn-Phong lighting with ambient, directional (key), point and spot lights, all adjustable. It also includes six materials that can be mixed on one shape, plus the editor for building scenes.</li>
+        <li><strong>Level 3, Effects:</strong> two extra shader programs swapped in with <code>useProgram</code>. <em>Barycentric Lattice</em> draws the triangle edges, and <em>Shadow Color</em> paints the darkest areas in a chosen color.</li>
+        <li><strong>Level 4, Installation:</strong> the "Earth" show. The shapes become a spinning glass planet with moss continents and rocks. The mouse pushes the land away like a magnet and moves the sun.</li>
+      </ul>
+
+      <h2 id="design">Design plans</h2>
+      <h3>Concept</h3>
+      <p>I wanted the project to feel like playing with material rather than placing models. The idea was "liquid light": glossy, rounded objects that flow into each other like drops of mercury or wax, and that look good under changing light. That led to three design goals:</p>
+      <ol>
+        <li><strong>Shapes blend, not just overlap.</strong> Two shapes pushed together should form a smooth neck between them. Their materials should fade into each other along the seam instead of cutting off at a hard line.</li>
+        <li><strong>Materials should show off the lighting.</strong> I chose glass (refraction), stainless steel (sharp reflections), moss (soft and fuzzy), rock and bricks (bumpy, image-based). Together they show diffuse, specular, reflective and transparent behavior side by side.</li>
+        <li><strong>The interface should stay out of the way.</strong> The scene is the content. The UI is a single narrow sidebar on a paper-colored background with thin hairlines and one blue accent. It has picture tiles instead of labels, and each level's controls live in a small panel that only opens when needed.</li>
+      </ol>
+
+      <h3>Planned structure</h3>
+      <table>
+        <tr><th>Part</th><th>Plan</th></tr>
+        <tr><td>Geometry</td><td>Signed distance functions (SDFs) for six rounded shapes, combined with a smooth minimum and turned into triangles on the CPU with Surface Nets.</td></tr>
+        <tr><td>Rendering</td><td>One mesh, one vertex shader. The fragment shader picks the material per pixel from per-vertex "how much does this vertex belong to each shape" weights.</td></tr>
+        <tr><td>Lighting</td><td>Blinn-Phong with ambient, directional, point and spot lights, plus a reflection environment, tone mapped to the screen.</td></tr>
+        <tr><td>Interaction</td><td>Click to select, drag to move (the mesh rebuilds every frame while dragging), orbit, pan and zoom from the starter camera.</td></tr>
+        <tr><td>Levels</td><td>Tabs labeled by level (L1–2, L3, L4) so it is clear which part of the assignment each control belongs to.</td></tr>
+      </table>
+
+      <h3>How the design changed</h3>
+      <p>The first version was dark and colorful, with a lot of controls on screen. Over several rounds I simplified it. I removed the purple and pink lighting, the frame counter, the selection glow and most labels. I tried a floating toolbar next to the selected shape and dropped it, then moved Duplicate and Delete to the bottom of the sidebar. The result is the light, minimal layout shown above.</p>
+      <div class="pair">
+        <figure><img src="images/progress-first-ui.jpg" alt="Early dark interface with purple lighting"><figcaption>First version: a dark theme with purple light, many controls and the first "party" show.</figcaption></figure>
+        <figure><img src="images/progress-light-ui.jpg" alt="Intermediate light interface"><figcaption>Switching to a light, paper-colored sidebar with labeled tiles.</figcaption></figure>
+        <figure><img src="images/progress-floating-toolbar.jpg" alt="Floating toolbar over the selected shape"><figcaption>A floating Duplicate and Delete toolbar over the selection. I rejected it because it covered the scene.</figcaption></figure>
+        <figure><img src="images/selected.jpg" alt="Final interface with a selected shape"><figcaption>Final: picture-only tiles, a compact selection panel, and Duplicate and Delete pinned to the bottom.</figcaption></figure>
+      </div>
+
+      <h2 id="features">Features and controls</h2>
+
+      <h3 id="f-scene">Building a scene</h3>
+      <p><strong>Adding shapes.</strong> The top six tiles in the sidebar are the shapes: sphere, rounded box, torus, capsule, pill disc and gem. Clicking one adds it to the stage near the center of the view, using the currently highlighted material. The scene holds up to eight shapes. <strong>Clear</strong> empties the stage and <strong>Reset</strong> brings back the default scene and camera.</p>
+      <div class="pair">
+        <figure><img src="images/cleared.jpg" alt="Empty stage after Clear"><figcaption>After <strong>Clear</strong>: an empty stage, ready for new shapes.</figcaption></figure>
+        <figure><img src="images/added-shapes.jpg" alt="A rock sphere, brick box and moss torus melted together"><figcaption>A rock sphere, a brick rounded box and a moss torus added from the tiles. Because they touch, they melt into one surface, and each material fades into the next across the seam.</figcaption></figure>
+      </div>
+
+      <p><strong>Selecting and moving.</strong> Clicking a shape selects it, and the sidebar then shows its properties. Dragging a shape moves it in a plane that faces the camera. When it gets close to another shape the two melt together, and pulling it away separates them again. Clicking empty space (or pressing Esc) deselects.</p>
+      <div class="pair">
+        <figure><img src="images/drag-apart.jpg" alt="Glass sphere dragged away from the steel box"><figcaption>The glass sphere dragged away from the steel box: two separate objects.</figcaption></figure>
+        <figure><img src="images/drag-melted.jpg" alt="Glass sphere pushed into the box, melting"><figcaption>Dragged back into the box: the surfaces flow together and the glass blends into steel at the joint.</figcaption></figure>
+      </div>
+
+      <p><strong>Materials.</strong> The second group of tiles holds the materials: liquid glass, stainless steel, moss, rock, bricks, and <strong>+</strong> for your own image. Clicking a material while a shape is selected applies it to that shape. Each shape has two materials, <em>Texture A</em> and <em>Texture B</em>, and a <em>Blend A → B</em> slider that mixes them. The <em>Size</em> slider scales the shape.</p>
+      <div class="pair">
+        <figure><img src="images/texture-blend.jpg" alt="Torus blended 75 percent from moss to steel"><figcaption>The torus with Texture A = Moss, Texture B = Stainless steel and Blend = 0.75.</figcaption></figure>
+        <figure><img src="images/upload-texture.jpg" alt="Capsule textured with an uploaded image"><figcaption><strong>+</strong> uploads any image as a texture. Here the starter's Spot texture is used on a new capsule.</figcaption></figure>
+      </div>
+      <p><strong>Duplicate and Delete</strong> sit at the bottom of the sidebar while a shape is selected. The keyboard shortcuts are <kbd>D</kbd> to duplicate and <kbd>Delete</kbd> or <kbd>Backspace</kbd> to delete.</p>
+      <figure><img src="images/duplicate.jpg" alt="Duplicated capsule"><figcaption>The capsule duplicated with <strong>Duplicate</strong>. The copy keeps its material and size.</figcaption></figure>
+
+      <div class="trio">
+        <figure><img src="images/glass-closeup.jpg" alt="Close-up of liquid glass"><figcaption>Liquid glass: it bends the scene behind it, splits colors slightly at the edges, and has a faint thin-film shimmer.</figcaption></figure>
+        <figure><img src="images/moss-closeup.jpg" alt="Close-up of moss"><figcaption>Moss is drawn as 16 layers of "fur shells", so it looks fuzzy at the silhouette.</figcaption></figure>
+        <figure><img src="images/mesh-closeup.jpg" alt="Triangle mesh close-up"><figcaption>The generated triangle mesh at a melt seam, shown with the lattice effect.</figcaption></figure>
+      </div>
+
+      <h3 id="f-camera">Camera</h3>
+      <p>The camera from the starter is kept. Left-drag on empty space orbits, right-drag or Shift-drag pans, and the mouse wheel zooms. Reset returns to the starting view.</p>
+      <figure><img src="images/orbit-zoom.jpg" alt="Scene orbited and zoomed in"><figcaption>Orbited around and zoomed in on the default scene.</figcaption></figure>
+
+      <h3 id="f-light">Light <span class="tag">Levels 1–2</span></h3>
+      <p>The <strong>Light</strong> tab opens a panel with four lights: <em>Key</em> (directional), <em>Point</em>, <em>Spot</em> and <em>Ambient</em>. Each light has a color and an intensity. The key light also has a direction and a height, the point and spot lights have an x, y and z position, and the spot light has a cone angle. A shared <em>Shininess</em> slider scales how tight the specular highlights are. The point and spot lights appear as small glowing dots so you can see where they are.</p>
+      <div class="pair">
+        <figure><img src="images/light-key.jpg" alt="Light panel with key light"><figcaption>The Light panel with the key (directional) light selected.</figcaption></figure>
+        <figure><img src="images/light-point.jpg" alt="Orange point light"><figcaption>The point light changed to orange and turned up. It falls off with distance.</figcaption></figure>
+        <figure><img src="images/light-spot.jpg" alt="Wide spot light"><figcaption>The spot light with a wider cone and higher intensity. The cone edge is visible on the floor.</figcaption></figure>
+        <figure><img src="images/light-ambient.jpg" alt="Low ambient light"><figcaption>Ambient turned down. The unlit sides of the shapes go dark.</figcaption></figure>
+      </div>
+      <figure><img src="images/light-shininess.jpg" alt="Key light from a new direction with high shininess"><figcaption>The key light moved to a new direction and a lower height, with Shininess raised for tighter highlights.</figcaption></figure>
+
+      <h3 id="f-effects">Effects <span class="tag">Level 3</span></h3>
+      <p>The <strong>Effects</strong> tab switches between three shader programs for the shapes: <em>None</em>, <em>Barycentric Lattice</em> and <em>Shadow Color</em>.</p>
+      <ul>
+        <li><strong>Barycentric Lattice</strong> draws every triangle edge of the mesh in a chosen color. <em>Lattice only</em> hides the textures so the mesh structure is easy to read.</li>
+        <li><strong>Shadow Color</strong> lights the scene normally, then paints every pixel darker than a <em>Darkness threshold</em> in a chosen color.</li>
+      </ul>
+      <div class="pair">
+        <figure><img src="images/effect-lattice.jpg" alt="Barycentric lattice over textures"><figcaption>Barycentric Lattice over the normal materials.</figcaption></figure>
+        <figure><img src="images/effect-lattice-only.jpg" alt="Lattice only"><figcaption>"Lattice only": the triangle mesh by itself.</figcaption></figure>
+        <figure><img src="images/effect-shadow.jpg" alt="Shadow color orange"><figcaption>Shadow Color with the default orange and threshold.</figcaption></figure>
+        <figure><img src="images/effect-shadow-tuned.jpg" alt="Shadow color blue with high threshold"><figcaption>A blue shadow color and a higher threshold, so more of the surface counts as "dark".</figcaption></figure>
+      </div>
+
+      <h3 id="f-installation">Installation <span class="tag">Level 4</span></h3>
+      <p>The <strong>Installation</strong> tab has one button, <em>Start the installation</em>. It saves the current scene and replaces it with the Earth show: a glass ocean sphere with ten moss continents and three rocks melted onto it. The planet spins on a tilted axis, and the pieces slowly drift across its surface. The sidebar is hidden while it runs so the planet fills the screen.</p>
+      <ul>
+        <li><strong>Magnet:</strong> moving the mouse over the planet pushes nearby land and rock away along the surface. When the mouse moves on, they drift back home.</li>
+        <li><strong>Sun:</strong> the mouse position also places the sun, so day and night follow the cursor. When the mouse leaves the canvas, the sun circles on its own (one day every 32 beats).</li>
+        <li>Dragging still orbits the camera. <strong>Stop</strong> or <kbd>Esc</kbd> ends the show and restores your scene.</li>
+      </ul>
+      <div class="pair">
+        <figure><img src="images/installation-panel.jpg" alt="Installation panel"><figcaption>The Installation panel before starting.</figcaption></figure>
+        <figure><img src="images/installation.jpg" alt="The Earth show"><figcaption>The Earth show: a spinning glass planet with moss continents and rocks.</figcaption></figure>
+        <figure><img src="images/installation-magnet.jpg" alt="Magnet pushing land away"><figcaption>The mouse over the planet pushes the land away from the cursor.</figcaption></figure>
+        <figure><img src="images/installation-sun.jpg" alt="Sun moved by mouse"><figcaption>The mouse in the top right corner moves the sun there.</figcaption></figure>
+      </div>
+
+      <h3 id="f-controls">All controls</h3>
+      <table>
+        <tr><th>Input</th><th>Action</th></tr>
+        <tr><td>Shape tile</td><td>Add that shape (up to 8) with the highlighted material</td></tr>
+        <tr><td>Material tile</td><td>Apply to the selected shape, and use it for new shapes</td></tr>
+        <tr><td>+ tile</td><td>Upload an image to use as a material</td></tr>
+        <tr><td>Click a shape</td><td>Select it</td></tr>
+        <tr><td>Drag a shape</td><td>Move it (it melts into shapes it touches)</td></tr>
+        <tr><td>Click empty space / Esc</td><td>Deselect</td></tr>
+        <tr><td>Left-drag empty space</td><td>Orbit the camera</td></tr>
+        <tr><td>Right-drag / Shift-drag</td><td>Pan</td></tr>
+        <tr><td>Mouse wheel</td><td>Zoom</td></tr>
+        <tr><td>Texture A / B, Blend, Size</td><td>Edit the selected shape</td></tr>
+        <tr><td>Duplicate / D</td><td>Copy the selected shape</td></tr>
+        <tr><td>Delete / Delete key / Backspace</td><td>Remove the selected shape</td></tr>
+        <tr><td>Reset / Clear</td><td>Default scene and camera / empty stage</td></tr>
+        <tr><td>Light tab (L1–2)</td><td>Key, Point, Spot, Ambient: color, intensity, direction or position, cone; Shininess</td></tr>
+        <tr><td>Effects tab (L3)</td><td>None, Barycentric Lattice (color, lattice only), Shadow Color (color, threshold)</td></tr>
+        <tr><td>Installation tab (L4)</td><td>Start or stop the Earth show; the mouse is the magnet and the sun; Esc stops</td></tr>
+      </table>
+
+      <h2 id="implementation">Implementation</h2>
+      <p>The app is about 1,260 lines: around 920 of JavaScript in six modules and around 340 of GLSL in twelve shader files. There is no build step. The browser loads ES modules directly, and the shaders are fetched as text files, with a small <code>#include</code> feature so shared code (lighting and materials) is written once.</p>
+
+      <h3 id="i-pipeline">Frame pipeline</h3>
+      <p>Each frame, <code>main.js</code> does the following:</p>
+      <ol>
+        <li>If the installation is running, it advances the animation, which moves the shapes.</li>
+        <li>If any shape changed, it rebuilds the melted mesh on the CPU (<code>sdf.js</code>) and uploads it into one vertex buffer.</li>
+        <li>It draws a full-screen triangle for the background and the floor (<code>background.frag</code>).</li>
+        <li>It draws the mesh with the active program: the standard shader, or one of the Level 3 effect shaders.</li>
+        <li>It draws the moss fur shells (16 extra passes over the mesh).</li>
+        <li>It draws the point and spot lights as point sprites.</li>
+      </ol>
+      <p>If any shape is glass, the scene is drawn twice: first without the glass into an offscreen texture, then again for real, with the glass sampling that texture (see <a href="#i-glass">Glass</a>).</p>
+
+      <h3 id="i-camera">Pinhole camera</h3>
+      <p>The camera is the pinhole model from class. All rays pass through a single eye point, and the image plane sits in front of it.</p>
+      <ul>
+        <li><strong>Viewing transform:</strong> the eye is placed on a sphere around a target point (azimuth, elevation and distance from the starter's orbit camera), and <code>mat4.lookAt</code> builds the world-to-camera matrix from the eye, the target and the up vector.</li>
+        <li><strong>Perspective projection:</strong> <code>mat4.perspective</code> uses a 45° field of view, so points farther away shrink toward the center. The GPU's divide by <em>w</em> is the pinhole's similar-triangles step.</li>
+        <li><strong>Rays through pixels:</strong> for picking, the mouse position is turned into a ray. The pixel is converted to normalized device coordinates, then the inverse view-projection matrix gives two points on the near and far planes, and the ray runs from one to the other. That is a pinhole ray through that pixel. The background shader uses the same idea per pixel to find where each view ray hits the floor plane.</li>
+      </ul>
+      <pre>// main.js: a camera ray through the mouse position
+const nx = (2 * (e.clientX - r.left)) / r.width - 1, ny = 1 - (2 * (e.clientY - r.top)) / r.height;
+const a = vec3.transformMat4([], [nx, ny, -1], inv), b = vec3.transformMat4([], [nx, ny, 1], inv);</pre>
+
+      <h3 id="i-mesh">3D objects as vertices, edges and triangles</h3>
+      <p>In class, 3D objects were lists of vertices joined by edges into triangles. The starter loaded such a list from an OBJ file. Here the vertex list is produced by the program instead:</p>
+      <ol>
+        <li><strong>Shapes as distance functions.</strong> Each shape is a function that returns the distance from a point to its surface: negative inside, positive outside. For example, the sphere is <code>length(p) - 1</code>.</li>
+        <li><strong>Melting with a smooth minimum.</strong> The union of two shapes is normally <code>min(d1, d2)</code>, which leaves a sharp crease where they meet. A polynomial smooth minimum rounds that crease over a radius <code>k = 0.55</code>, which is what makes shapes flow together.
+          <pre>const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };</pre></li>
+        <li><strong>Sampling on a grid.</strong> The combined distance is measured at the corners of a 3D grid around the shapes (30 to 50 cells across a shape, fewer while dragging so it stays smooth).</li>
+        <li><strong>Surface Nets.</strong> In every grid cell where the sign changes between corners, the surface passes through. One <em>vertex</em> is placed there, at the average of the points where the surface crosses the cell's <em>edges</em>. For each grid edge the surface crosses, the four cells around it are joined into a quad, which becomes two <em>triangles</em>.</li>
+        <li><strong>Per-vertex data.</strong> Each vertex stores 23 floats: position, normal (the gradient of the distance field), a barycentric corner, a texture position and normal in the owning shape's own frame, and eight weights for how much it belongs to each shape. Those weights let materials blend across a seam.</li>
+      </ol>
+      <p>The result is a plain non-indexed triangle list, uploaded with <code>bufferData</code> and drawn with one <code>drawArrays(TRIANGLES)</code> call, the same way the starter drew its OBJ.</p>
+
+      <h3 id="i-lines">Line drawing</h3>
+      <p>Lines appear in two places:</p>
+      <ul>
+        <li><strong>The Barycentric Lattice effect</strong> draws each triangle's three edges. Each triangle corner is given one of (1,0,0), (0,1,0) or (0,0,1), and the GPU interpolates these across the triangle. A pixel is on an edge when one of the three values is near zero. <code>fwidth</code> measures how fast that value changes per pixel, so lines stay about one pixel wide and anti-aliased at any zoom, much like the error term in a line-drawing algorithm keeps a line exactly one pixel thick.</li>
+        <li><strong>The floor grid</strong> in <code>background.frag</code> draws lines where the floor coordinate is close to a whole number, also widened by <code>fwidth</code> so distant lines don't flicker.</li>
+      </ul>
+      <pre>// lattice.frag
+vec3 a = smoothstep(vec3(0.0), fwidth(vBary) * 0.5, vBary);
+float edge = 1.0 - min(min(a.x, a.y), a.z);</pre>
+
+      <h3 id="i-raster">Triangle drawing (rasterization)</h3>
+      <p>The GPU rasterizes the triangles, and several of its steps are used directly:</p>
+      <ul>
+        <li><strong>Barycentric interpolation:</strong> every <code>out</code> value from the vertex shader (position, normal, texture position, shape weights) is blended across the triangle by barycentric weights. The lattice effect makes those weights visible.</li>
+        <li><strong>Depth buffer:</strong> overlapping surfaces are resolved with the z-buffer. The floor is drawn as a full-screen triangle, so its shader computes the real depth of the floor point and writes <code>gl_FragDepth</code>. That way, shapes below the floor line are hidden correctly.</li>
+        <li><strong>Triangle winding:</strong> Surface Nets quads are emitted in a consistent order so all triangles face outward.</li>
+      </ul>
+
+      <h3 id="i-transform">Transformations</h3>
+      <p>Each shape has a position, a rotation (x, y and z angles) and a size. Instead of moving the vertices of the shape, the distance function moves the <em>point</em> into the shape's own space with the inverse transform. The point is translated by the negative position, rotated by the transpose of R = Rz·Ry·Rx (the inverse of a rotation matrix is its transpose), and divided by the size. Textures are looked up in that same local space, so a texture stays attached to its shape when the shape moves. The installation uses the same rotations to tilt and spin the planet.</p>
+
+      <h3 id="i-shading">Lighting and shading</h3>
+      <p><code>shading.glsl</code> implements Blinn-Phong for every light: a diffuse N·L term plus a specular term using the half vector between the light and the eye.</p>
+      <ul>
+        <li><strong>Ambient:</strong> a constant color added everywhere.</li>
+        <li><strong>Directional (key):</strong> one direction for the whole scene, set from the direction and height sliders.</li>
+        <li><strong>Point:</strong> direction from the surface to the light, with inverse-square-style falloff.</li>
+        <li><strong>Spot:</strong> a point light times a cone factor. A <code>smoothstep</code> between the cosines of the inner and outer cone angles gives a soft edge.</li>
+      </ul>
+      <p>Normals come from the gradient of the distance field, so the melted seams are lit smoothly. Lights are added in linear color, and at the end the color is tone mapped (an ACES curve) and gamma corrected. Shiny materials also use a Schlick Fresnel term and reflect an environment cube map that is generated in code at startup: a dark room with soft boxes and warm bulbs. Under the shapes, the floor gets soft contact shadows from a sphere approximation of each shape.</p>
+
+      <h3 id="i-texture">Texture mapping</h3>
+      <ul>
+        <li><strong>Triplanar mapping:</strong> the generated mesh has no UV coordinates, so each texture is projected along the x, y and z axes of the shape and the three are blended by the normal. This works on any shape without seams.</li>
+        <li><strong>Mipmaps:</strong> every image texture is mipmapped, and <code>textureGrad</code> is given the correct derivatives so the filtering is right.</li>
+        <li><strong>Bump mapping:</strong> moss, rock, bricks, brushed steel and the glass ripples tilt the normal using a height value, with no tangent vectors needed (Mikkelsen's method using screen-space derivatives).</li>
+        <li><strong>Material blending:</strong> the fragment shader computes the material for each shape a pixel belongs to and takes a weighted average using the per-vertex shape weights. Texture A and B of one shape are mixed with the Blend slider.</li>
+        <li><strong>Fur shells for moss:</strong> the mesh is drawn 16 more times, each copy pushed slightly outward along the normal, and only pixels that land on a "strand" in a noise texture are kept.</li>
+      </ul>
+
+      <h3 id="i-glass">Glass and render targets</h3>
+      <p>Glass needs to show what is behind it. When there is glass in the scene, the frame is drawn twice:</p>
+      <ol>
+        <li>Everything except the glass is drawn into an offscreen framebuffer, a half-float (HDR) texture, so bright highlights are not clipped.</li>
+        <li>The real frame is drawn. Where a pixel is glass, it samples that texture at a position shifted by the surface normal (screen-space refraction). Red, green and blue are shifted by slightly different amounts (dispersion), and a Fresnel-weighted reflection and a thin-film tint are added.</li>
+      </ol>
+      <p class="note">The liquid glass shader (and the glass orb of the installation) was written by Claude (Claude Code), and the code comments say so.</p>
+
+      <h3 id="i-installation">The installation</h3>
+      <p><code>installation.js</code> runs on a silent beat clock (120 beats per minute). Every frame it computes the position of each piece on the planet from its latitude and longitude, its drift, the planet's tilt and its spin. Then it rebuilds the mesh. For the magnet, the mouse ray is intersected with a sphere around the planet. Every piece within about one radian of that point is pushed along the surface away from it, and a spring pulls it back toward its home position. The sun direction comes from the mouse position on the canvas, or from a slow automatic day cycle when the mouse is away. The renderer can texture eight shapes, and the planet has fourteen pieces, so pieces past the eighth reuse the material slot of a piece with the same material.</p>
+
+      <h3 id="i-files">Files</h3>
+      <table>
+        <tr><th>File</th><th>What it does</th></tr>
+        <tr><td><code>index.html</code>, <code>style.css</code></td><td>Page layout and the minimal UI</td></tr>
+        <tr><td><code>js/main.js</code></td><td>Scene state, camera, picking and dragging, the render loop and the two-pass glass</td></tr>
+        <tr><td><code>js/sdf.js</code></td><td>Shape distance functions, smooth minimum, Surface Nets mesher, sphere-traced picking</td></tr>
+        <tr><td><code>js/ui.js</code></td><td>Sidebar tiles, the selection panel and the level panels</td></tr>
+        <tr><td><code>js/installation.js</code></td><td>Level 4: the Earth show</td></tr>
+        <tr><td><code>js/textures.js</code></td><td>Generated environment cube map and the moss strand texture</td></tr>
+        <tr><td><code>js/helpers.js</code></td><td>Shader loading with <code>#include</code>, textures, framebuffers (from the starter)</td></tr>
+        <tr><td><code>shaders/shading.glsl</code></td><td>Blinn-Phong lights, environment, tone mapping</td></tr>
+        <tr><td><code>shaders/surface.glsl</code></td><td>Materials, triplanar mapping, bump mapping, glass</td></tr>
+        <tr><td><code>shaders/*.vert, *.frag</code></td><td>Mesh, standard, lattice, shadow color, fur, background and floor, light markers</td></tr>
+      </table>
+
+      <h2 id="future">Future work</h2>
+      <h3>What I would do next</h3>
+      <ul>
+        <li><strong>Real shadows.</strong> Shapes only cast soft blob shadows on the floor, not on each other. Shadow mapping from the key and spot lights would make the lighting much more convincing.</li>
+        <li><strong>Mesh on the GPU, or no mesh at all.</strong> The mesh is rebuilt on the CPU, which limits detail while dragging. Ray marching the distance field directly in the fragment shader would remove that limit.</li>
+        <li><strong>More than eight textured shapes</strong> in the editor, using a texture or a uniform buffer instead of fixed arrays.</li>
+        <li><strong>Rotation and blend controls.</strong> A rotation handle for each shape, and a slider for how "gooey" the melting is (the smooth-min radius).</li>
+        <li><strong>Saving scenes, and undo.</strong> Store scenes in the URL or a file so they can be shared, and add undo and redo.</li>
+        <li><strong>Touch support</strong> for tablets and phones.</li>
+        <li><strong>A dome version of the installation.</strong> I explored treating the screen as a spherical display, like the Las Vegas Sphere. The planet show would suit a fisheye projection on a dome.</li>
+      </ul>
+
+      <h3>Things I tried that did not make it</h3>
+      <p>Several features were built and then removed, either because they did not work well enough or because they made the project more complicated than the assignment called for.</p>
+      <div class="pair">
+        <figure><img src="images/progress-old-party.jpg" alt="Earlier multi-scene party show"><figcaption><strong>Multi-scene party.</strong> Level 4 started as a "party" with several scenes (light pulses, lattice and steel-and-glass scenes). I cut it down to the single Earth show, which is more interactive and easier to explain.</figcaption></figure>
+        <figure><img src="images/progress-meteor.jpg" alt="Meteor falling on the planet"><figcaption><strong>Meteors.</strong> Clicking the planet dropped a meteor that melted into the surface. The magnet interaction replaced it because it felt better under the mouse.</figcaption></figure>
+        <figure><img src="images/progress-sharp-cube.jpg" alt="Sharp cube with artifacts at its edges"><figcaption><strong>A sharp-edged cube.</strong> Surface Nets rounds sharp edges and leaves small artifacts there, so the box stays rounded.</figcaption></figure>
+        <figure><img src="images/progress-first-planet.jpg" alt="First planet attempt"><figcaption><strong>First planet.</strong> An early version of the Earth show before the rocks were sunk into the ocean and more moss was added.</figcaption></figure>
+      </div>
+      <div class="trio">
+        <figure><img src="images/progress-fx-1.jpg" alt="Experimental effect 1"><figcaption>Earlier experimental Level 3 shaders. I kept the two that best show triangle structure and lighting.</figcaption></figure>
+        <figure><img src="images/progress-fx-2.jpg" alt="Experimental effect 2"><figcaption>Another experimental pattern shader that was cut.</figcaption></figure>
+        <figure><img src="images/progress-fx-3.jpg" alt="Experimental effect 3"><figcaption>A posterized experiment that was cut.</figcaption></figure>
+      </div>
+      <ul>
+        <li><strong>Single-pass glass.</strong> I tried replacing the two-pass glass with a one-pass version that refracts only the environment. It looked darker and flatter, so I went back to the two-pass version.</li>
+        <li><strong>Procedural textures and thumbnails.</strong> Moss and rock were first generated in code at load time, and the sidebar thumbnails were rendered offscreen and cached in the browser. These are now plain image files, which makes the code much shorter. Overall the cleanup took the project from about 3,200 lines to about 1,260.</li>
+      </ul>
+
+      <h2 id="credits">Credits</h2>
+      <ul>
+        <li>Starter code (orbit camera, helpers, structure): Project 3 starter for this course.</li>
+        <li>Bricks texture: University of Utah CS 4600 (Cem Yuksel).</li>
+        <li><a href="https://glmatrix.net/">gl-matrix</a> 3.4.3, MIT license.</li>
+        <li>Smooth minimum: Inigo Quilez. Bump mapping without tangents: Morten Mikkelsen (2010). ACES tone-mapping fit: Krzysztof Narkowicz.</li>
+        <li>AI disclosure: this project was built with help from Claude Code. The liquid glass shader and the installation's glass orb were written by Claude.</li>
+      </ul>
+    </main>
+  </div>
+</body>
+</html>
