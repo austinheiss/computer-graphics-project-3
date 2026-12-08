@@ -2,6 +2,9 @@
 
 **Austin Heiss** · WebGL2 + GLSL in plain JavaScript, no graphics frameworks (gl-matrix is used only for matrix math).
 
+- Live app: https://computer-graphics-project-3.vercel.app
+- Source code: https://github.com/austinheiss/computer-graphics-project-3
+
 Rounded shapes made of liquid glass, stainless steel, moss and rock. Drag one into another and they melt
 together: the surfaces merge smoothly and their textures blend across the seam. Built on the course
 Project 3 starter code (`js/helpers.js`, `lib/gl-matrix-min.js`, shaders loaded from files at runtime).
