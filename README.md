@@ -5,6 +5,14 @@
 - Live app: https://computer-graphics-project-3.vercel.app
 - Source code: https://github.com/austinheiss/computer-graphics-project-3
 
+![The app: shape and material tiles on the left, melted glass, steel, moss and rock shapes on the stage](screenshots/overview.jpg)
+
+| Melting shapes together | Spot light (Levels 1–2) |
+|---|---|
+| ![A glass sphere dragged into a steel box, melting together](screenshots/drag-melted.jpg) | ![A wide spot light lighting the shapes and floor](screenshots/light-spot.jpg) |
+| **Barycentric lattice (Level 3)** | **Earth installation (Level 4)** |
+| ![The generated triangle mesh drawn as a lattice](screenshots/effect-lattice-only.jpg) | ![The glass planet with moss and rock, pushed by the mouse](screenshots/installation-magnet.jpg) |
+
 Rounded shapes made of liquid glass, stainless steel, moss and rock. Drag one into another and they melt
 together: the surfaces merge smoothly and their textures blend across the seam. Built on the course
 Project 3 starter code (`js/helpers.js`, `lib/gl-matrix-min.js`, shaders loaded from files at runtime).
